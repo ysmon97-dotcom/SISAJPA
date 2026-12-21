@@ -3,9 +3,11 @@ package com.example.sisajpa.model;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
+@Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,9 +19,9 @@ public class Member {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "name", length = 2048, nullable = false)
+    @Column(name = "name", length = 2048, nullable = false, unique = true)
     private String name;
-    @Column(name = "email", nullable = false, unique = true)
+    @Column(name = "email")
     private String email;
     @Column(name="age", nullable = false, columnDefinition = "INTEGER DEFAULT 10")
     private Integer age;
